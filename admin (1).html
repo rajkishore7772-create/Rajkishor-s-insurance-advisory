@@ -1,0 +1,1467 @@
+<!doctype html>
+<!-- Office Appointment Desk | Spark Plan Edition | Firebase JS SDK v13.5.1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05132e">
+<title>Office Appointment Desk (Spark Plan) | Rajkishor's Insurance Advisory</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2305132e' stroke='%23e5be53' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='24' fill='%23fff0ad'%3ERK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#05132e;--navy-2:#09204d;--navy-card:rgba(9,28,68,.92);
+  --gold:#e5be53;--gold-light:#fff0ad;--gold-soft:rgba(229,190,83,.14);
+  --line:rgba(229,190,83,.28);--line-strong:rgba(255,240,173,.62);
+  --green:#16a34a;--amber:#d97706;--red:#dc2626;--blue:#38bdf8;
+  --text:#f7faff;--muted:#c3d3e9;--subtle:#90a6c7;
+  --font-display:"Playfair Display",Georgia,serif;
+  --font-sans:"Plus Jakarta Sans","Noto Sans Devanagari",Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--text);font-family:var(--font-sans);
+  background:radial-gradient(circle at 12% 0%,#0f3275 0%,#05132e 48%,#030b1d 100%);
+  min-height:100vh;line-height:1.5;
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.wrap{width:min(1260px,94%);margin:0 auto}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 16px;border-radius:10px;border:1px solid transparent;
+  font-weight:700;font-size:.86rem;cursor:pointer;transition:.15s ease;white-space:nowrap;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-gold{background:linear-gradient(135deg,#fff0ad,#dfb039);color:#0b1730}
+.btn-outline{background:rgba(255,255,255,.06);border-color:var(--line);color:#fff}
+.btn-outline:hover{border-color:var(--gold-light)}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:rgba(220,38,38,.18);border-color:rgba(239,68,68,.45);color:#fecaca}
+.btn-sm{padding:7px 12px;font-size:.8rem;border-radius:8px}
+
+/* Cards & Inputs */
+.panel{
+  background:var(--navy-card);border:1px solid var(--line);
+  border-radius:18px;box-shadow:0 16px 42px rgba(0,0,0,.35);
+}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.03em}
+.field input,.field select,.field textarea{
+  width:100%;padding:10px 12px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.18);background:rgba(3,12,32,.75);color:#fff;outline:none;
+}
+.field option{color:#111;background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+
+/* Top Header */
+header{
+  position:sticky;top:0;z-index:30;background:rgba(4,14,35,.94);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+}
+.topbar{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:10px 0}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  border:1.5px solid var(--gold);background:linear-gradient(145deg,#173d80,#061534);
+  color:var(--gold-light);font-family:var(--font-display);font-weight:800;font-size:.95rem;
+}
+.brand strong{display:block;font-size:.95rem;letter-spacing:.02em}
+.brand small{display:block;color:var(--gold);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.user-pill{
+  font-size:.78rem;color:var(--muted);padding:6px 11px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+}
+.spark-pill{
+  font-size:.72rem;font-weight:800;color:#bbf7d0;padding:5px 10px;border-radius:999px;
+  background:rgba(22,163,74,.18);border:1px solid rgba(34,197,94,.45);letter-spacing:.04em;
+}
+
+/* Auth Gate Screen */
+.auth-screen{min-height:calc(100vh - 80px);display:grid;place-items:center;padding:30px 14px}
+.auth-box{max-width:460px;width:100%;padding:32px}
+.auth-box h1{font-family:var(--font-display);font-size:1.85rem;margin:8px 0 6px}
+.auth-box p{color:var(--muted);font-size:.9rem;margin:0 0 20px}
+.alert{
+  padding:12px 14px;border-radius:12px;font-size:.84rem;margin:0 0 14px;line-height:1.5;
+}
+.alert-warn{background:rgba(217,119,6,.18);border:1px solid rgba(245,158,11,.5);color:#fde68a}
+.alert-err{background:rgba(220,38,38,.18);border:1px solid rgba(239,68,68,.5);color:#fecaca}
+.alert-ok{background:rgba(22,163,74,.18);border:1px solid rgba(34,197,94,.5);color:#bbf7d0}
+
+/* Dashboard Layout */
+main.dash{padding:24px 0 60px}
+.nav-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.nav-tab{
+  padding:10px 16px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:var(--muted);font-weight:700;font-size:.86rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.nav-tab.active{background:linear-gradient(135deg,#fff0ad,#dfb039);color:#0b1730;border-color:transparent}
+.tab-badge{
+  background:var(--red);color:#fff;font-size:.69rem;font-weight:800;
+  padding:1px 7px;border-radius:999px;
+}
+.pane{display:none}
+.pane.active{display:block}
+
+/* KPI Grid */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{padding:18px 20px;border-radius:16px;background:var(--navy-card);border:1px solid var(--line)}
+.kpi small{display:block;font-size:.73rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--gold)}
+.kpi strong{display:block;font-family:var(--font-display);font-size:2rem;line-height:1.15;margin:4px 0 2px;color:#fff}
+.kpi span{font-size:.79rem;color:var(--muted)}
+
+/* Toolbar */
+.toolbar{padding:16px;margin-bottom:18px;display:grid;gap:12px}
+.day-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill-btn{
+  padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:#dce7f8;font-size:.82rem;font-weight:700;cursor:pointer;
+}
+.pill-btn.active{background:var(--gold);color:#0b1730;border-color:transparent}
+.filter-row{display:grid;grid-template-columns:1.5fr 1fr 1fr auto auto;gap:10px;align-items:end}
+.scope-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding-top:10px;border-top:1px solid rgba(255,255,255,.09);font-size:.79rem;color:var(--muted);
+}
+
+/* Date & Slot Groups */
+.day-group{margin-bottom:24px}
+.day-header{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 16px;border-radius:12px;
+  background:linear-gradient(90deg,rgba(229,190,83,.2),rgba(9,28,68,.7));
+  border:1px solid var(--line);margin-bottom:12px;
+}
+.day-header h2{margin:0;font-family:var(--font-display);font-size:1.25rem;color:var(--gold-light)}
+.slot-group{margin:0 0 14px 4px;padding-left:14px;border-left:2px solid var(--line)}
+.slot-title{
+  font-size:.79rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 8px;display:flex;align-items:center;gap:8px;
+}
+
+/* Appointment Cards */
+.appt-card{
+  background:var(--navy-card);border:1px solid rgba(229,190,83,.24);
+  border-radius:15px;padding:16px 18px;margin-bottom:10px;
+  display:grid;grid-template-columns:1.25fr 1fr;gap:16px;
+}
+.appt-card.status-Confirmed{border-left:4px solid var(--blue)}
+.appt-card.status-Completed{border-left:4px solid var(--green);opacity:.88}
+.appt-card.status-Cancelled{border-left:4px solid var(--red);opacity:.72}
+.appt-card.status-Pending{border-left:4px solid var(--amber)}
+.appt-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.appt-name{font-size:1.08rem;font-weight:800;color:#fff}
+.badge{
+  font-size:.69rem;font-weight:800;padding:3px 9px;border-radius:999px;
+  letter-spacing:.04em;text-transform:uppercase;
+}
+.badge-ref{background:rgba(255,255,255,.08);color:var(--gold-light);border:1px solid var(--line)}
+.badge-new{background:rgba(56,189,248,.16);color:#bae6fd;border:1px solid rgba(56,189,248,.4)}
+.badge-service{background:rgba(168,85,247,.16);color:#e9d5ff;border:1px solid rgba(168,85,247,.4)}
+.appt-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:4px 0}
+.appt-meta b{color:#fff}
+.appt-note-client{
+  margin-top:8px;padding:8px 11px;border-radius:9px;background:rgba(3,12,32,.6);
+  border:1px solid rgba(255,255,255,.09);font-size:.83rem;color:#dce7f8;
+}
+.appt-controls{display:flex;flex-direction:column;gap:9px;justify-content:space-between}
+.ctrl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note-save-row{display:flex;gap:6px}
+.note-save-row input{flex:1;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(3,12,32,.75);color:#fff;font-size:.82rem}
+
+/* Empty & Forms */
+.empty-state{
+  text-align:center;padding:44px 20px;border-radius:16px;
+  border:1px dashed var(--line);color:var(--muted);background:rgba(5,19,46,.5);
+}
+.section-card{padding:24px;max-width:920px}
+.section-card h2{font-family:var(--font-display);margin:0 0 6px;font-size:1.5rem}
+.section-card .sub{color:var(--muted);font-size:.88rem;margin:0 0 18px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.banner-preview{
+  padding:11px 14px;border-radius:10px;font-size:.88rem;font-weight:600;
+  margin:14px 0;border:1px solid var(--line);
+}
+.banner-preview.tone-gold{background:rgba(229,190,83,.2);color:#fff7d6}
+.banner-preview.tone-green{background:rgba(22,163,74,.25);color:#e9fff1}
+.banner-preview.tone-amber{background:rgba(217,119,6,.3);color:#fff3dc}
+.rev-item{
+  padding:16px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(3,12,32,.55);margin-bottom:12px;
+}
+.rev-item .stars{color:var(--gold);letter-spacing:2px;font-size:.92rem}
+
+/* Spark Table */
+.spark-table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:10px}
+.spark-table th,.spark-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;vertical-align:top}
+.spark-table th{color:var(--gold-light);font-size:.77rem;letter-spacing:.08em;text-transform:uppercase}
+.tag-yes{color:#86efac;font-weight:800}
+.tag-no{color:#fca5a5;font-weight:800}
+.usage-bar-bg{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:7px}
+.usage-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#16a34a,#e5be53);width:0%;transition:width .25s ease}
+.spark-box{padding:18px;border-radius:14px;border:1px solid var(--line);background:rgba(3,12,32,.52)}
+
+/* Modal */
+.modal{
+  position:fixed;inset:0;background:rgba(2,8,22,.82);backdrop-filter:blur(6px);
+  z-index:70;display:none;place-items:center;padding:16px;
+}
+.modal.show{display:grid}
+.modal-box{
+  max-width:540px;width:100%;padding:26px;border-radius:20px;
+  background:linear-gradient(155deg,#0c2659,#061534);border:1px solid var(--line-strong);
+  position:relative;
+}
+.close{
+  position:absolute;right:14px;top:12px;border:1px solid var(--line);border-radius:50%;
+  width:32px;height:32px;background:rgba(255,255,255,.06);color:#fff;font-size:1.2rem;cursor:pointer;
+}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(14px);
+  background:#0c2659;color:#fff;border:1px solid var(--line-strong);
+  padding:10px 18px;border-radius:10px;font-size:.86rem;font-weight:600;
+  opacity:0;pointer-events:none;z-index:90;transition:.16s;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:960px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .appt-card{grid-template-columns:1fr}
+  .filter-row{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .kpi-grid,.grid-2,.grid-3,.filter-row{grid-template-columns:1fr}
+  .note-save-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap topbar">
+    <div class="brand">
+      <div class="brand-mark">RK</div>
+      <div>
+        <strong>Office Appointment Desk</strong>
+        <small>Rajkishor's Insurance Advisory · Patna</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="spark-pill" title="Optimized for free Firebase Spark plan">⚡ Free Spark Mode</span>
+      <span class="user-pill" id="userPill" style="display:none"></span>
+      <a class="btn btn-outline btn-sm" href="index.html">← Website</a>
+      <button class="btn btn-red btn-sm" id="logoutBtn" type="button" style="display:none">Sign Out</button>
+    </div>
+  </div>
+</header>
+
+<!-- AUTH GATE -->
+<section class="auth-screen" id="authScreen">
+  <div class="panel auth-box">
+    <small style="color:var(--gold);font-weight:800;letter-spacing:.14em;text-transform:uppercase">Protected Staff Access</small>
+    <h1>Office Sign In</h1>
+    <p>Sign in with your authorized Firebase Email &amp; Password to manage day-wise appointments, slot availability, notice banner, reviews, and Spark-plan backups.</p>
+
+    <div id="configWarn" class="alert alert-warn" style="display:none">
+      <b>Firebase not configured yet:</b> Open <code>firebase-config.js</code> and paste your Firebase Web App keys, then re-upload.
+    </div>
+    <div id="authMsg" class="alert" style="display:none"></div>
+
+    <form id="loginForm" style="display:grid;gap:14px">
+      <div class="field">
+        <label for="loginEmail">Email Address</label>
+        <input id="loginEmail" type="email" required autocomplete="username" placeholder="your-admin-email@gmail.com">
+      </div>
+      <div class="field">
+        <label for="loginPass">Password</label>
+        <input id="loginPass" type="password" required autocomplete="current-password" placeholder="Enter your password">
+      </div>
+      <button class="btn btn-gold" type="submit" id="loginBtn" style="width:100%">Sign In to Office Desk</button>
+      <button class="btn btn-outline btn-sm" type="button" id="forgotBtn">Forgot Password? Send Reset Email</button>
+    </form>
+  </div>
+</section>
+
+<!-- EMAIL VERIFICATION GATE -->
+<section class="auth-screen" id="verifyScreen" style="display:none">
+  <div class="panel auth-box">
+    <small style="color:var(--gold);font-weight:800;letter-spacing:.14em;text-transform:uppercase">One-Time Security Step</small>
+    <h1>Verify Your Email</h1>
+    <p>For Firestore security rules to allow access, your admin email must be verified. Click below to send a verification link to <b id="verifyEmailText"></b>.</p>
+    <div id="verifyMsg" class="alert" style="display:none"></div>
+    <div style="display:grid;gap:10px">
+      <button class="btn btn-gold" type="button" id="sendVerifyBtn">Send Verification Email</button>
+      <button class="btn btn-outline" type="button" id="recheckVerifyBtn">I Clicked the Link — Refresh Access</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN DASHBOARD -->
+<main class="wrap dash" id="dashScreen" style="display:none">
+  <div id="permError" class="alert alert-err" style="display:none"></div>
+
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" type="button" data-pane="appointments">📅 Appointments</button>
+    <button class="nav-tab" type="button" data-pane="slots">🕒 Slot Availability</button>
+    <button class="nav-tab" type="button" data-pane="banner">📢 Live Notice Banner</button>
+    <button class="nav-tab" type="button" data-pane="reviews">★ Reviews <span class="tab-badge" id="pendingRevBadge" style="display:none">0</span></button>
+    <button class="nav-tab" type="button" data-pane="spark">⚡ Spark Plan &amp; Backup</button>
+  </div>
+
+  <!-- TAB 1: APPOINTMENTS -->
+  <div class="pane active" id="pane-appointments">
+    <div class="kpi-grid">
+      <div class="kpi"><small>Today</small><strong id="kpiToday">0</strong><span id="kpiTodayDate">—</span></div>
+      <div class="kpi"><small>Tomorrow</small><strong id="kpiTomorrow">0</strong><span id="kpiTomorrowDate">—</span></div>
+      <div class="kpi"><small>Next 7 Days</small><strong id="kpiWeek">0</strong><span>Upcoming schedule</span></div>
+      <div class="kpi"><small>Pending Action</small><strong id="kpiPending">0</strong><span>Needs confirmation</span></div>
+    </div>
+
+    <div class="panel toolbar">
+      <div class="day-pills">
+        <button class="pill-btn active" type="button" data-day="today">Today</button>
+        <button class="pill-btn" type="button" data-day="tomorrow">Tomorrow</button>
+        <button class="pill-btn" type="button" data-day="upcoming">All Upcoming</button>
+        <button class="pill-btn" type="button" data-day="all">All Loaded</button>
+        <div style="display:flex;align-items:center;gap:6px;margin-left:auto">
+          <label for="pickDate" style="font-size:.79rem;color:var(--muted);font-weight:700">Pick Date:</label>
+          <input id="pickDate" type="date" style="padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(3,12,32,.8);color:#fff">
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="field">
+          <label for="searchInput">Search Name / Mobile / Ref / Plan</label>
+          <input id="searchInput" type="search" placeholder="e.g. Ramesh, 98350, APT-..., Utsav">
+        </div>
+        <div class="field">
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter">
+            <option value="all">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="typeFilter">Request Type</label>
+          <select id="typeFilter">
+            <option value="all">All Types</option>
+            <option value="new">New Policy</option>
+            <option value="service">Policy Service</option>
+          </select>
+        </div>
+        <button class="btn btn-gold" type="button" id="openWalkinBtn">+ Add Walk-in</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline" type="button" id="exportCsvBtn">Export CSV</button>
+          <button class="btn btn-outline" type="button" id="refreshBtn" title="Refresh appointments">↻</button>
+        </div>
+      </div>
+
+      <div class="scope-bar">
+        <span id="queryScopeText">Spark Mode: loading last 30 days &amp; upcoming to conserve free reads.</span>
+        <button class="btn btn-outline btn-sm" type="button" id="loadOlderBtn">Load Older History</button>
+      </div>
+    </div>
+
+    <div id="appointmentsContainer"></div>
+  </div>
+
+  <!-- TAB 2: SLOT AVAILABILITY -->
+  <div class="pane" id="pane-slots">
+    <div class="panel section-card">
+      <h2>Slot Availability Manager</h2>
+      <p class="sub">Mark time slots as Open, Limited, or Full for any date. Website visitors see only the status badge (never any client name or phone number). Cached on visitor browsers for ~5 minutes to save Spark reads.</p>
+      <div class="field" style="max-width:260px;margin-bottom:18px">
+        <label for="slotDate">Select Date</label>
+        <input id="slotDate" type="date">
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="slotMorning">Morning (9 AM – 12 PM)</label>
+          <select id="slotMorning">
+            <option value="open">Open</option>
+            <option value="limited">Few slots left</option>
+            <option value="full">Full</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="slotAfternoon">Afternoon (12 PM – 4 PM)</label>
+          <select id="slotAfternoon">
+            <option value="open">Open</option>
+            <option value="limited">Few slots left</option>
+            <option value="full">Full</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="slotEvening">Evening (4 PM – 7 PM)</label>
+          <select id="slotEvening">
+            <option value="open">Open</option>
+            <option value="limited">Few slots left</option>
+            <option value="full">Full</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+        <button class="btn btn-gold" type="button" id="saveSlotsBtn">Save Slot Status</button>
+        <button class="btn btn-outline" type="button" id="resetSlotsBtn">Reset Date to Open</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: LIVE NOTICE BANNER -->
+  <div class="pane" id="pane-banner">
+    <div class="panel section-card">
+      <h2>Live Office Notice Banner</h2>
+      <p class="sub">Show or hide an announcement bar at the top of your website — e.g., LIC Special Revival Campaigns or Holiday Hours. Cached on returning visitors' browsers for ~15 minutes to save Spark reads.</p>
+      <div style="display:grid;gap:14px">
+        <div class="grid-2">
+          <div class="field">
+            <label for="bannerEnabled">Banner Status</label>
+            <select id="bannerEnabled">
+              <option value="false">Hidden (OFF)</option>
+              <option value="true">Visible on Website (ON)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bannerTone">Style Theme</label>
+            <select id="bannerTone">
+              <option value="gold">Gold — General Announcement</option>
+              <option value="green">Green — Campaign / Good News</option>
+              <option value="amber">Amber — Holiday / Urgent Notice</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bannerEn">Message (English)</label>
+          <input id="bannerEn" maxlength="180" placeholder="e.g. LIC Special Revival Campaign is live! Visit our office for free eligibility check.">
+        </div>
+        <div class="field">
+          <label for="bannerHi">Message (Hindi — Optional)</label>
+          <input id="bannerHi" maxlength="180" placeholder="उदाहरण: LIC विशेष रिवाइवल अभियान चालू है! निःशुल्क जांच के लिए संपर्क करें।">
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="bannerLinkLabelEn">Link Text (EN)</label>
+            <input id="bannerLinkLabelEn" maxlength="40" placeholder="Book Visit ↗">
+          </div>
+          <div class="field">
+            <label for="bannerLinkLabelHi">Link Text (HI)</label>
+            <input id="bannerLinkLabelHi" maxlength="40" placeholder="अपॉइंटमेंट लें ↗">
+          </div>
+          <div class="field">
+            <label for="bannerLinkUrl">Link URL (https:// or #contact)</label>
+            <input id="bannerLinkUrl" placeholder="#contact">
+          </div>
+        </div>
+      </div>
+      <div class="banner-preview tone-gold" id="bannerPreview">Preview text will appear here.</div>
+      <button class="btn btn-gold" type="button" id="saveBannerBtn">Save &amp; Publish Banner</button>
+    </div>
+  </div>
+
+  <!-- TAB 4: REVIEWS MODERATION -->
+  <div class="pane" id="pane-reviews">
+    <div class="grid-2" style="align-items:start">
+      <div class="panel" style="padding:22px">
+        <h2 style="font-family:var(--font-display);margin:0 0 6px;font-size:1.35rem">Pending Approvals</h2>
+        <p style="color:var(--muted);font-size:.84rem;margin:0 0 14px">Reviews submitted by website visitors. Nothing goes public until you click Approve.</p>
+        <div id="pendingReviewsList"></div>
+      </div>
+      <div class="panel" style="padding:22px">
+        <h2 style="font-family:var(--font-display);margin:0 0 6px;font-size:1.35rem">Published on Website</h2>
+        <p style="color:var(--muted);font-size:.84rem;margin:0 0 14px">Live client reviews (cached ~60 min on visitor browsers). Changes appear to new visitors right away.</p>
+        <div id="approvedReviewsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: SPARK PLAN METER & BACKUP -->
+  <div class="pane" id="pane-spark">
+    <div class="panel section-card" style="max-width:100%">
+      <h2>Free Spark Plan Monitor &amp; Local Backup</h2>
+      <p class="sub">Your office desk runs completely within Firebase's no-cost Spark plan (no billing card attached). Use this tab to track session usage and take manual JSON backups since Spark does not include automated Cloud Storage exports.</p>
+
+      <div class="grid-3" style="margin-bottom:18px">
+        <div class="spark-box">
+          <small style="color:var(--gold);font-weight:800;letter-spacing:.1em;text-transform:uppercase">Session Reads</small>
+          <div style="font-family:var(--font-display);font-size:1.85rem;margin-top:2px" id="statReads">0</div>
+          <small style="color:var(--muted)">Spark limit: <b>50,000 / day</b></small>
+          <div class="usage-bar-bg"><div class="usage-bar-fill" id="barReads"></div></div>
+        </div>
+        <div class="spark-box">
+          <small style="color:var(--gold);font-weight:800;letter-spacing:.1em;text-transform:uppercase">Session Writes</small>
+          <div style="font-family:var(--font-display);font-size:1.85rem;margin-top:2px" id="statWrites">0</div>
+          <small style="color:var(--muted)">Spark limit: <b>20,000 / day</b></small>
+          <div class="usage-bar-bg"><div class="usage-bar-fill" id="barWrites"></div></div>
+        </div>
+        <div class="spark-box">
+          <small style="color:var(--gold);font-weight:800;letter-spacing:.1em;text-transform:uppercase">Session Deletes</small>
+          <div style="font-family:var(--font-display);font-size:1.85rem;margin-top:2px" id="statDeletes">0</div>
+          <small style="color:var(--muted)">Spark limit: <b>20,000 / day</b></small>
+          <div class="usage-bar-bg"><div class="usage-bar-fill" id="barDeletes"></div></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:22px">
+        <div class="spark-box">
+          <h3 style="margin:0 0 6px;font-size:1.08rem;color:var(--gold-light)">💾 Full Office JSON Backup</h3>
+          <p style="margin:0 0 12px;font-size:.83rem;color:var(--muted)">Downloads all appointments, banner config, pending &amp; approved reviews into one dated <code>.json</code> file on your computer or Drive.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-gold btn-sm" type="button" id="fullBackupBtn">Download Full Backup (.json)</button>
+            <button class="btn btn-outline btn-sm" type="button" id="resetMeterBtn">Reset Session Meter</button>
+          </div>
+          <div id="lastBackupNote" style="font-size:.76rem;color:var(--subtle);margin-top:8px"></div>
+        </div>
+
+        <div class="spark-box">
+          <h3 style="margin:0 0 6px;font-size:1.08rem;color:var(--gold-light)">🧹 Clean Up Old Records</h3>
+          <p style="margin:0 0 12px;font-size:.83rem;color:var(--muted)">Deletes only <b>Completed</b> or <b>Cancelled</b> appointments older than the selected age. Take a backup first!</p>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <select id="cleanupAge" style="padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(3,12,32,.85);color:#fff;font-size:.82rem">
+              <option value="90">Older than 90 days</option>
+              <option value="180" selected>Older than 180 days</option>
+              <option value="365">Older than 1 year</option>
+            </select>
+            <button class="btn btn-red btn-sm" type="button" id="cleanupBtn">Clean Old Done/Cancelled</button>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin:6px 0 4px;font-family:var(--font-display);font-size:1.2rem;color:var(--gold-light)">What's Included vs. Skipped on Free Spark</h3>
+      <div style="overflow-x:auto">
+        <table class="spark-table">
+          <thead>
+            <tr><th>Feature / Service</th><th>Spark Status</th><th>Free Quota / Important Note</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cloud Firestore (Standard, <code>(default)</code> DB)</td>
+              <td class="tag-yes">✓ Active</td>
+              <td>1 GiB storage, 50K reads/day, 20K writes/day, 20K deletes/day, 10 GiB/mo egress. Daily reset ≈ midnight Pacific Time (1:30 PM IST / 12:30 PM IST in DST).</td>
+            </tr>
+            <tr>
+              <td>Firebase Auth (Email / Password)</td>
+              <td class="tag-yes">✓ Active</td>
+              <td>No-cost admin login &amp; verification; 150 password reset emails/day. (Do NOT upgrade to Identity Platform unless needed.)</td>
+            </tr>
+            <tr>
+              <td>App Check + reCAPTCHA Essentials</td>
+              <td class="tag-yes">✓ Active (Optional)</td>
+              <td>Up to 10,000 assessments/month per org without billing. Keep Token TTL at 1 day (or up to 7 days) to stretch free assessments.</td>
+            </tr>
+            <tr>
+              <td>Read-Saving Browser Cache + Honeypot + Cooldowns</td>
+              <td class="tag-yes">✓ Built In</td>
+              <td>Banner (15 min), Reviews (60 min), Slots (5 min), lazy-loaded sections, and zero-cost spam traps reduce free-tier usage dramatically.</td>
+            </tr>
+            <tr>
+              <td>Firebase Hosting (optional, or keep GitHub Pages)</td>
+              <td class="tag-yes">✓ Available</td>
+              <td>10 GB storage, 10 GB/month (360 MB/day) transfer, custom domain SSL included.</td>
+            </tr>
+            <tr>
+              <td>Cloud Functions (auto email/push alerts on booking)</td>
+              <td class="tag-no">✕ Skipped (Blaze)</td>
+              <td>Free workaround already built in: visitors get a one-tap <b>Send Copy on WhatsApp</b> button after saving to Firestore.</td>
+            </tr>
+            <tr>
+              <td>Cloud Storage (KYC PDF / photo uploads)</td>
+              <td class="tag-no">✕ Skipped (Blaze)</td>
+              <td>Keep KYC/policy docs off the public website for both free-tier safety and client privacy.</td>
+            </tr>
+            <tr>
+              <td>Phone / SMS OTP Sign-In</td>
+              <td class="tag-no">✕ Skipped (Blaze)</td>
+              <td>Requires Cloud Billing; not needed since Office Desk uses Email/Password login.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ADD WALK-IN / PHONE BOOKING MODAL -->
+<div class="modal" id="walkinModal" role="dialog" aria-modal="true" aria-labelledby="walkinTitle">
+  <div class="modal-box">
+    <button class="close" id="walkinClose" type="button">×</button>
+    <h2 id="walkinTitle" style="font-family:var(--font-display);margin:0 0 14px">Add Walk-in / Phone Booking</h2>
+    <form id="walkinForm" style="display:grid;gap:12px">
+      <div class="grid-2">
+        <div class="field"><label for="wName">Full Name *</label><input id="wName" required maxlength="80"></div>
+        <div class="field"><label for="wMobile">Mobile Number *</label><input id="wMobile" required maxlength="16"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="wDate">Appointment Date *</label><input id="wDate" type="date" required></div>
+        <div class="field">
+          <label for="wSlot">Time Slot</label>
+          <select id="wSlot">
+            <option value="Morning (9:00 AM – 12:00 PM)">Morning (9:00 AM – 12:00 PM)</option>
+            <option value="Afternoon (12:00 PM – 4:00 PM)">Afternoon (12:00 PM – 4:00 PM)</option>
+            <option value="Evening (4:00 PM – 7:00 PM)">Evening (4:00 PM – 7:00 PM)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="wType">Type</label>
+          <select id="wType">
+            <option value="new">New Policy</option>
+            <option value="service">Policy Service</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="wStatus">Initial Status</label>
+          <select id="wStatus">
+            <option value="Confirmed">Confirmed</option>
+            <option value="Pending">Pending</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label for="wTopic">Plan / Service *</label><input id="wTopic" required maxlength="120" placeholder="e.g. Jeevan Utsav (Plan 771) or Policy Revival"></div>
+      <div class="field"><label for="wNote">Client / Staff Note</label><textarea id="wNote" rows="2" maxlength="500"></textarea></div>
+      <button class="btn btn-gold" type="submit">Save Appointment</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import {
+  FIREBASE_CONFIG,
+  APP_CHECK_PROVIDER,
+  RECAPTCHA_SITE_KEY,
+  SPARK_SETTINGS,
+  OFFICE_SETTINGS,
+  isFirebaseConfigured
+} from './firebase-config.js';
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+import {
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut,
+  sendPasswordResetEmail, sendEmailVerification
+} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import {
+  getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc,
+  query, where, orderBy, limit, serverTimestamp
+} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+let toastTimer = null;
+const showToast = msg => {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+};
+
+const spCfg = Object.assign({
+  adminDefaultDaysBack: 30,
+  adminQueryLimit: 500,
+  adminRefreshCooldownSec: 5
+}, SPARK_SETTINGS || {});
+
+// Session Spark Usage Counter
+const meter = { reads: 0, writes: 0, deletes: 0 };
+function bumpMeter(kind, count = 1) {
+  meter[kind] += Math.max(0, count);
+  $('#statReads').textContent = meter.reads.toLocaleString('en-IN');
+  $('#statWrites').textContent = meter.writes.toLocaleString('en-IN');
+  $('#statDeletes').textContent = meter.deletes.toLocaleString('en-IN');
+  $('#barReads').style.width = Math.min(100, (meter.reads / 50000) * 100).toFixed(2) + '%';
+  $('#barWrites').style.width = Math.min(100, (meter.writes / 20000) * 100).toFixed(2) + '%';
+  $('#barDeletes').style.width = Math.min(100, (meter.deletes / 20000) * 100).toFixed(2) + '%';
+}
+$('#resetMeterBtn').addEventListener('click', () => {
+  meter.reads = 0; meter.writes = 0; meter.deletes = 0;
+  bumpMeter('reads', 0);
+  showToast('Session meter reset to zero');
+});
+
+function getLocalISODate(offsetDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function formatHumanDate(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '—';
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  const today = getLocalISODate(0);
+  const tomorrow = getLocalISODate(1);
+  const prefix = iso === today ? 'Today · ' : iso === tomorrow ? 'Tomorrow · ' : '';
+  return prefix + dt.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+}
+function generateRef() {
+  const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let r = 'APT-';
+  for (let i = 0; i < 6; i++) r += c[Math.floor(Math.random() * c.length)];
+  return r;
+}
+const SLOT_ORDER = [
+  'Morning (9:00 AM – 12:00 PM)',
+  'Afternoon (12:00 PM – 4:00 PM)',
+  'Evening (4:00 PM – 7:00 PM)'
+];
+
+function setAlert(el, cls, text) {
+  el.className = `alert ${cls}`;
+  el.textContent = text;
+  el.style.display = 'block';
+}
+function handleFirestoreError(err, fallbackLabel) {
+  console.error(err);
+  const code = String((err && err.code) || '');
+  if (code === 'permission-denied') {
+    setAlert($('#permError'), 'alert-err',
+      `Access denied for ${currentUser?.email}. Check Firebase Console → Firestore Database → Rules and confirm this exact email is listed inside isOfficeAdmin().`);
+  } else if (code === 'resource-exhausted') {
+    setAlert($('#permError'), 'alert-warn',
+      'Free Spark plan daily quota reached (50K reads / 20K writes / 20K deletes). Quotas reset around midnight Pacific Time (~1:30 PM IST / 12:30 PM IST during US DST). Website WhatsApp bookings still work normally.');
+  } else {
+    showToast(`${fallbackLabel}: ${code || err.message}`);
+  }
+}
+
+// Guard when keys are still placeholders
+if (!isFirebaseConfigured()) {
+  $('#configWarn').style.display = 'block';
+  $('#loginBtn').disabled = true;
+  throw new Error('Configure firebase-config.js first');
+}
+
+const app = initializeApp(FIREBASE_CONFIG);
+
+if (RECAPTCHA_SITE_KEY && RECAPTCHA_SITE_KEY.trim() && !RECAPTCHA_SITE_KEY.startsWith('YOUR_')) {
+  const appCheckMod = await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js');
+  const useEnterprise = String(APP_CHECK_PROVIDER || 'v3').toLowerCase() === 'enterprise';
+  const provider = useEnterprise
+    ? new appCheckMod.ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY.trim())
+    : new appCheckMod.ReCaptchaV3Provider(RECAPTCHA_SITE_KEY.trim());
+  appCheckMod.initializeAppCheck(app, {
+    provider,
+    isTokenAutoRefreshEnabled: true
+  });
+}
+
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let allAppointments = [];
+let dayFilter = 'today';
+let loadedFullHistory = false;
+let lastRefreshTs = 0;
+
+const todayISO = getLocalISODate(0);
+const tomorrowISO = getLocalISODate(1);
+const weekEndISO = getLocalISODate(7);
+$('#kpiTodayDate').textContent = todayISO;
+$('#kpiTomorrowDate').textContent = tomorrowISO;
+$('#slotDate').value = todayISO;
+$('#wDate').value = todayISO;
+
+try {
+  const lb = localStorage.getItem('ria_last_backup_iso');
+  if (lb) $('#lastBackupNote').textContent = `Last downloaded backup: ${lb}`;
+} catch {}
+
+// Auth Events
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('#authMsg').style.display = 'none';
+  $('#loginBtn').disabled = true;
+  try {
+    await signInWithEmailAndPassword(auth, $('#loginEmail').value.trim(), $('#loginPass').value);
+  } catch (err) {
+    setAlert($('#authMsg'), 'alert-err', err.code === 'auth/invalid-credential'
+      ? 'Incorrect email or password. Please try again.'
+      : `Sign-in failed: ${err.message}`);
+  } finally {
+    $('#loginBtn').disabled = false;
+  }
+});
+
+$('#forgotBtn').addEventListener('click', async () => {
+  const email = $('#loginEmail').value.trim();
+  if (!email) { setAlert($('#authMsg'), 'alert-warn', 'Enter your email above first, then click Forgot Password.'); return; }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    setAlert($('#authMsg'), 'alert-ok', `Password reset link sent to ${email}. (Spark free quota: 150 reset emails/day.)`);
+  } catch (err) {
+    setAlert($('#authMsg'), 'alert-err', err.message);
+  }
+});
+
+$('#logoutBtn').addEventListener('click', () => signOut(auth));
+
+$('#sendVerifyBtn').addEventListener('click', async () => {
+  if (!currentUser) return;
+  try {
+    await sendEmailVerification(currentUser);
+    setAlert($('#verifyMsg'), 'alert-ok', `Verification email sent to ${currentUser.email}. Open your inbox and click the link.`);
+  } catch (err) {
+    setAlert($('#verifyMsg'), 'alert-err', err.message);
+  }
+});
+
+$('#recheckVerifyBtn').addEventListener('click', async () => {
+  if (!currentUser) return;
+  await currentUser.reload();
+  await currentUser.getIdToken(true);
+  if (currentUser.emailVerified) enterDashboard(currentUser);
+  else setAlert($('#verifyMsg'), 'alert-warn', 'Email is still not verified yet. Please click the link inside your inbox first.');
+});
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  if (!user) {
+    $('#authScreen').style.display = 'grid';
+    $('#verifyScreen').style.display = 'none';
+    $('#dashScreen').style.display = 'none';
+    $('#logoutBtn').style.display = 'none';
+    $('#userPill').style.display = 'none';
+    return;
+  }
+  $('#userPill').textContent = user.email;
+  $('#userPill').style.display = 'inline-block';
+  $('#logoutBtn').style.display = 'inline-flex';
+  $('#authScreen').style.display = 'none';
+
+  if (!user.emailVerified) {
+    $('#verifyEmailText').textContent = user.email;
+    $('#verifyScreen').style.display = 'grid';
+    $('#dashScreen').style.display = 'none';
+    return;
+  }
+  enterDashboard(user);
+});
+
+async function enterDashboard(user) {
+  $('#verifyScreen').style.display = 'none';
+  $('#dashScreen').style.display = 'block';
+  $('#permError').style.display = 'none';
+  await Promise.all([loadAppointments(false), loadBanner(), loadSlots($('#slotDate').value), loadReviews()]);
+}
+
+// Workspace Tabs
+$$('.nav-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.nav-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const p = btn.dataset.pane;
+    $$('.pane').forEach(el => el.classList.toggle('active', el.id === `pane-${p}`));
+  });
+});
+
+// ------------------------------------------------------------------
+// 1. APPOINTMENTS (Smart Date-Range Query + Safety Limit for Spark)
+// ------------------------------------------------------------------
+async function loadAppointments(fullHistory = false) {
+  try {
+    let q;
+    const cutoff = getLocalISODate(-Math.abs(spCfg.adminDefaultDaysBack));
+    if (fullHistory) {
+      q = query(collection(db, 'appointments'), orderBy('appointmentDate', 'asc'), limit(spCfg.adminQueryLimit));
+    } else {
+      // Single-field range filter + orderBy on same field uses automatic index (zero composite index!)
+      q = query(
+        collection(db, 'appointments'),
+        where('appointmentDate', '>=', cutoff),
+        orderBy('appointmentDate', 'asc'),
+        limit(spCfg.adminQueryLimit)
+      );
+    }
+    const snap = await getDocs(q);
+    bumpMeter('reads', Math.max(1, snap.size));
+    loadedFullHistory = fullHistory;
+    allAppointments = [];
+    snap.forEach(d => allAppointments.push({ id: d.id, ...d.data() }));
+
+    $('#queryScopeText').textContent = fullHistory
+      ? `Showing full history (up to ${spCfg.adminQueryLimit} records · ${allAppointments.length} loaded).`
+      : `Spark Saver: loaded from ${cutoff} onward (${allAppointments.length} records · max ${spCfg.adminQueryLimit}).`;
+    $('#loadOlderBtn').style.display = fullHistory ? 'none' : 'inline-flex';
+
+    updateKPIs();
+    renderAppointments();
+  } catch (err) {
+    handleFirestoreError(err, 'Failed to load appointments');
+  }
+}
+
+$('#loadOlderBtn').addEventListener('click', () => loadAppointments(true));
+
+function updateKPIs() {
+  const active = allAppointments.filter(a => a.status !== 'Cancelled');
+  $('#kpiToday').textContent = active.filter(a => a.appointmentDate === todayISO).length;
+  $('#kpiTomorrow').textContent = active.filter(a => a.appointmentDate === tomorrowISO).length;
+  $('#kpiWeek').textContent = active.filter(a => a.appointmentDate >= todayISO && a.appointmentDate <= weekEndISO).length;
+  $('#kpiPending').textContent = allAppointments.filter(a => a.status === 'Pending').length;
+}
+
+function getFilteredAppointments() {
+  const qText = ($('#searchInput').value || '').trim().toLowerCase();
+  const st = $('#statusFilter').value;
+  const ty = $('#typeFilter').value;
+  const picked = $('#pickDate').value;
+
+  return allAppointments.filter(a => {
+    if (dayFilter === 'today' && a.appointmentDate !== todayISO) return false;
+    if (dayFilter === 'tomorrow' && a.appointmentDate !== tomorrowISO) return false;
+    if (dayFilter === 'upcoming' && a.appointmentDate < todayISO) return false;
+    if (dayFilter === 'custom' && picked && a.appointmentDate !== picked) return false;
+    if (st !== 'all' && a.status !== st) return false;
+    if (ty !== 'all' && a.requestType !== ty) return false;
+    if (qText) {
+      const hay = `${a.fullName} ${a.mobile} ${a.bookingRef} ${a.planOrService} ${a.message} ${a.officeNote || ''}`.toLowerCase();
+      if (!hay.includes(qText)) return false;
+    }
+    return true;
+  });
+}
+
+function buildReminderWaUrl(a, lang) {
+  const digits = String(a.mobile || '').replace(/\D/g, '');
+  const phone = digits.length === 10 ? '91' + digits : digits;
+  const msg = lang === 'hi'
+    ? `नमस्ते ${a.fullName} जी,\n${OFFICE_SETTINGS.brand} से आपका अपॉइंटमेंट रिमाइंडर:\n• रेफरेंस: ${a.bookingRef}\n• तारीख: ${a.appointmentDate}\n• समय: ${a.callSlot}\n• विषय: ${a.planOrService}\n\nपता: ${OFFICE_SETTINGS.address}\nसंपर्क: ${OFFICE_SETTINGS.phone}`
+    : `Hello ${a.fullName},\nAppointment confirmation from ${OFFICE_SETTINGS.brand}:\n• Ref: ${a.bookingRef}\n• Date: ${a.appointmentDate}\n• Time Slot: ${a.callSlot}\n• Regarding: ${a.planOrService}\n\nOffice: ${OFFICE_SETTINGS.address}\nCall: ${OFFICE_SETTINGS.phone}`;
+  return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+}
+
+function renderAppointments() {
+  const container = $('#appointmentsContainer');
+  const list = getFilteredAppointments();
+  container.innerHTML = '';
+
+  if (!list.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.innerHTML = '<strong style="color:var(--gold-light);font-size:1.05rem">No appointments match this view</strong><div style="margin-top:6px;font-size:.86rem">Try switching to "All Upcoming", picking another date, or clicking "Load Older History".</div>';
+    container.appendChild(empty);
+    return;
+  }
+
+  const byDate = new Map();
+  list.forEach(a => {
+    const d = a.appointmentDate || 'No Date';
+    if (!byDate.has(d)) byDate.set(d, []);
+    byDate.get(d).push(a);
+  });
+
+  const sortedDates = Array.from(byDate.keys()).sort();
+  sortedDates.forEach(dateKey => {
+    const dayItems = byDate.get(dateKey);
+    const group = document.createElement('div');
+    group.className = 'day-group';
+
+    const dh = document.createElement('div');
+    dh.className = 'day-header';
+    const h2 = document.createElement('h2');
+    h2.textContent = formatHumanDate(dateKey);
+    const cnt = document.createElement('span');
+    cnt.className = 'badge badge-ref';
+    cnt.textContent = `${dayItems.length} ${dayItems.length === 1 ? 'appointment' : 'appointments'}`;
+    dh.append(h2, cnt);
+    group.appendChild(dh);
+
+    const bySlot = new Map();
+    dayItems.forEach(a => {
+      const s = a.callSlot || 'Other';
+      if (!bySlot.has(s)) bySlot.set(s, []);
+      bySlot.get(s).push(a);
+    });
+
+    const orderedSlots = [...SLOT_ORDER.filter(s => bySlot.has(s)), ...Array.from(bySlot.keys()).filter(s => !SLOT_ORDER.includes(s))];
+    orderedSlots.forEach(slotName => {
+      const sGroup = document.createElement('div');
+      sGroup.className = 'slot-group';
+      const st = document.createElement('div');
+      st.className = 'slot-title';
+      st.textContent = `${slotName} (${bySlot.get(slotName).length})`;
+      sGroup.appendChild(st);
+      bySlot.get(slotName).forEach(a => sGroup.appendChild(createApptCard(a)));
+      group.appendChild(sGroup);
+    });
+
+    container.appendChild(group);
+  });
+}
+
+function createApptCard(a) {
+  const card = document.createElement('article');
+  card.className = `appt-card status-${a.status || 'Pending'}`;
+
+  const left = document.createElement('div');
+  const top = document.createElement('div');
+  top.className = 'appt-top';
+  const nm = document.createElement('span'); nm.className = 'appt-name'; nm.textContent = a.fullName || 'Unnamed';
+  const refB = document.createElement('span'); refB.className = 'badge badge-ref'; refB.textContent = a.bookingRef || 'NO-REF';
+  const typeB = document.createElement('span');
+  typeB.className = `badge ${a.requestType === 'service' ? 'badge-service' : 'badge-new'}`;
+  typeB.textContent = a.requestType === 'service' ? 'Policy Service' : 'New Policy';
+  top.append(nm, refB, typeB);
+
+  const meta = document.createElement('div');
+  meta.className = 'appt-meta';
+  const m1 = document.createElement('span'); m1.innerHTML = '<b>Mobile:</b> '; m1.append(document.createTextNode(a.mobile || '—'));
+  const m2 = document.createElement('span'); m2.innerHTML = '<b>Topic:</b> '; m2.append(document.createTextNode(a.planOrService || '—'));
+  meta.append(m1, m2);
+  if (a.dob) {
+    const m3 = document.createElement('span'); m3.innerHTML = '<b>DOB:</b> '; m3.append(document.createTextNode(a.dob));
+    meta.append(m3);
+  }
+  left.append(top, meta);
+  if (a.message) {
+    const msgBox = document.createElement('div');
+    msgBox.className = 'appt-note-client';
+    msgBox.textContent = `Client note: ${a.message}`;
+    left.append(msgBox);
+  }
+
+  const right = document.createElement('div');
+  right.className = 'appt-controls';
+
+  const row1 = document.createElement('div');
+  row1.className = 'ctrl-row';
+  const sel = document.createElement('select');
+  sel.style.cssText = 'padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(3,12,32,.85);color:#fff;font-size:.82rem;font-weight:700';
+  ['Pending', 'Confirmed', 'Completed', 'Cancelled'].forEach(stVal => {
+    const op = document.createElement('option'); op.value = stVal; op.textContent = stVal;
+    if ((a.status || 'Pending') === stVal) op.selected = true;
+    sel.appendChild(op);
+  });
+  sel.addEventListener('change', async () => {
+    try {
+      await updateDoc(doc(db, 'appointments', a.id), {
+        status: sel.value, updatedAt: serverTimestamp(), updatedBy: currentUser.email
+      });
+      bumpMeter('writes', 1);
+      a.status = sel.value;
+      card.className = `appt-card status-${a.status}`;
+      updateKPIs();
+      showToast(`Status updated to ${sel.value}`);
+    } catch (err) { handleFirestoreError(err, 'Update failed'); }
+  });
+
+  const callBtn = document.createElement('a');
+  callBtn.className = 'btn btn-outline btn-sm';
+  callBtn.href = `tel:${String(a.mobile || '').replace(/[^0-9+]/g, '')}`;
+  callBtn.textContent = 'Call';
+
+  const waEn = document.createElement('a');
+  waEn.className = 'btn btn-green btn-sm'; waEn.href = buildReminderWaUrl(a, 'en');
+  waEn.target = '_blank'; waEn.rel = 'noopener'; waEn.textContent = 'WA (EN)';
+
+  const waHi = document.createElement('a');
+  waHi.className = 'btn btn-green btn-sm'; waHi.href = buildReminderWaUrl(a, 'hi');
+  waHi.target = '_blank'; waHi.rel = 'noopener'; waHi.textContent = 'WA (HI)';
+
+  const delBtn = document.createElement('button');
+  delBtn.className = 'btn btn-red btn-sm'; delBtn.type = 'button'; delBtn.textContent = 'Delete';
+  delBtn.addEventListener('click', async () => {
+    if (!confirm(`Delete appointment ${a.bookingRef || ''} for ${a.fullName}?`)) return;
+    try {
+      await deleteDoc(doc(db, 'appointments', a.id));
+      bumpMeter('deletes', 1);
+      allAppointments = allAppointments.filter(x => x.id !== a.id);
+      updateKPIs(); renderAppointments();
+      showToast('Appointment deleted');
+    } catch (err) { handleFirestoreError(err, 'Delete failed'); }
+  });
+
+  row1.append(sel, callBtn, waEn, waHi, delBtn);
+
+  const noteRow = document.createElement('div');
+  noteRow.className = 'note-save-row';
+  const noteInput = document.createElement('input');
+  noteInput.type = 'text'; noteInput.placeholder = 'Internal office follow-up note...';
+  noteInput.maxLength = 400; noteInput.value = a.officeNote || '';
+  const saveNoteBtn = document.createElement('button');
+  saveNoteBtn.className = 'btn btn-outline btn-sm'; saveNoteBtn.type = 'button'; saveNoteBtn.textContent = 'Save Note';
+  saveNoteBtn.addEventListener('click', async () => {
+    try {
+      await updateDoc(doc(db, 'appointments', a.id), {
+        officeNote: noteInput.value.trim(), updatedAt: serverTimestamp(), updatedBy: currentUser.email
+      });
+      bumpMeter('writes', 1);
+      a.officeNote = noteInput.value.trim();
+      showToast('Follow-up note saved');
+    } catch (err) { handleFirestoreError(err, 'Save failed'); }
+  });
+  noteRow.append(noteInput, saveNoteBtn);
+
+  right.append(row1, noteRow);
+  card.append(left, right);
+  return card;
+}
+
+// Filters & Throttled Refresh
+$$('[data-day]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('[data-day]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    dayFilter = btn.dataset.day;
+    $('#pickDate').value = '';
+    renderAppointments();
+  });
+});
+$('#pickDate').addEventListener('change', async () => {
+  const picked = $('#pickDate').value;
+  if (!picked) return;
+  $$('[data-day]').forEach(b => b.classList.remove('active'));
+  dayFilter = 'custom';
+  const cutoff = getLocalISODate(-Math.abs(spCfg.adminDefaultDaysBack));
+  if (picked < cutoff && !loadedFullHistory) {
+    await loadAppointments(true);
+  } else {
+    renderAppointments();
+  }
+});
+$('#searchInput').addEventListener('input', renderAppointments);
+$('#statusFilter').addEventListener('change', renderAppointments);
+$('#typeFilter').addEventListener('change', renderAppointments);
+
+$('#refreshBtn').addEventListener('click', async () => {
+  const now = Date.now();
+  const waitMs = spCfg.adminRefreshCooldownSec * 1000;
+  if (now - lastRefreshTs < waitMs) {
+    const left = Math.ceil((waitMs - (now - lastRefreshTs)) / 1000);
+    showToast(`Wait ${left}s before refreshing (saves Spark reads)`);
+    return;
+  }
+  lastRefreshTs = now;
+  await loadAppointments(loadedFullHistory);
+  showToast('Appointments refreshed');
+});
+
+// Export CSV (Zero Firestore reads — uses loaded rows)
+$('#exportCsvBtn').addEventListener('click', () => {
+  const rows = getFilteredAppointments();
+  if (!rows.length) { showToast('No appointments to export'); return; }
+  const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const headers = ['Booking Ref', 'Date', 'Time Slot', 'Status', 'Type', 'Name', 'Mobile', 'Plan / Service', 'DOB', 'Client Note', 'Office Follow-up Note'];
+  const csv = [
+    headers.map(esc).join(','),
+    ...rows.map(a => [
+      a.bookingRef, a.appointmentDate, a.callSlot, a.status, a.requestType,
+      a.fullName, a.mobile, a.planOrService, a.dob, a.message, a.officeNote || ''
+    ].map(esc).join(','))
+  ].join('\r\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `LIC-Appointments-${getLocalISODate(0)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`Exported ${rows.length} appointments to CSV`);
+});
+
+// Walk-in Booking Modal
+const walkinModal = $('#walkinModal');
+$('#openWalkinBtn').addEventListener('click', () => walkinModal.classList.add('show'));
+$('#walkinClose').addEventListener('click', () => walkinModal.classList.remove('show'));
+walkinModal.addEventListener('click', e => { if (e.target === walkinModal) walkinModal.classList.remove('show'); });
+
+$('#walkinForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  try {
+    await addDoc(collection(db, 'appointments'), {
+      bookingRef: generateRef(),
+      fullName: $('#wName').value.trim(),
+      mobile: $('#wMobile').value.trim(),
+      appointmentDate: $('#wDate').value,
+      callSlot: $('#wSlot').value,
+      requestType: $('#wType').value,
+      planOrService: $('#wTopic').value.trim(),
+      dob: '',
+      message: $('#wNote').value.trim(),
+      status: $('#wStatus').value,
+      lang: 'en',
+      officeNote: 'Added manually at office desk',
+      createdAt: serverTimestamp(),
+      updatedBy: currentUser.email
+    });
+    bumpMeter('writes', 1);
+    walkinModal.classList.remove('show');
+    $('#walkinForm').reset();
+    $('#wDate').value = todayISO;
+    await loadAppointments(loadedFullHistory);
+    showToast('Walk-in appointment added!');
+  } catch (err) { handleFirestoreError(err, 'Save failed'); }
+});
+
+// ------------------------------------------------------------------
+// 2. SLOT AVAILABILITY MANAGER
+// ------------------------------------------------------------------
+async function loadSlots(dateStr) {
+  if (!dateStr) return;
+  try {
+    const snap = await getDoc(doc(db, 'slotCounts', dateStr));
+    bumpMeter('reads', 1);
+    const d = snap.exists() ? snap.data() : {};
+    $('#slotMorning').value = d.morning || 'open';
+    $('#slotAfternoon').value = d.afternoon || 'open';
+    $('#slotEvening').value = d.evening || 'open';
+  } catch (err) { handleFirestoreError(err, 'Slot load failed'); }
+}
+$('#slotDate').addEventListener('change', () => loadSlots($('#slotDate').value));
+$('#saveSlotsBtn').addEventListener('click', async () => {
+  const dateStr = $('#slotDate').value;
+  if (!dateStr) return;
+  try {
+    await setDoc(doc(db, 'slotCounts', dateStr), {
+      morning: $('#slotMorning').value,
+      afternoon: $('#slotAfternoon').value,
+      evening: $('#slotEvening').value,
+      updatedAt: serverTimestamp(),
+      updatedBy: currentUser.email
+    });
+    bumpMeter('writes', 1);
+    showToast(`Slot status saved for ${dateStr}`);
+  } catch (err) { handleFirestoreError(err, 'Save failed'); }
+});
+$('#resetSlotsBtn').addEventListener('click', async () => {
+  const dateStr = $('#slotDate').value;
+  if (!dateStr) return;
+  try {
+    await deleteDoc(doc(db, 'slotCounts', dateStr));
+    bumpMeter('deletes', 1);
+    $('#slotMorning').value = 'open';
+    $('#slotAfternoon').value = 'open';
+    $('#slotEvening').value = 'open';
+    showToast(`Reset ${dateStr} — all slots Open`);
+  } catch (err) { handleFirestoreError(err, 'Reset failed'); }
+});
+
+// ------------------------------------------------------------------
+// 3. LIVE NOTICE BANNER MANAGER
+// ------------------------------------------------------------------
+function updateBannerPreview() {
+  const prev = $('#bannerPreview');
+  prev.className = `banner-preview tone-${$('#bannerTone').value}`;
+  const txt = $('#bannerEn').value.trim() || 'Preview text will appear here.';
+  const lbl = $('#bannerLinkLabelEn').value.trim();
+  prev.textContent = lbl ? `${txt}  [${lbl}]` : txt;
+}
+['#bannerTone', '#bannerEn', '#bannerLinkLabelEn'].forEach(id => $(id).addEventListener('input', updateBannerPreview));
+
+async function loadBanner() {
+  try {
+    const snap = await getDoc(doc(db, 'siteConfig', 'banner'));
+    bumpMeter('reads', 1);
+    if (snap.exists()) {
+      const b = snap.data();
+      $('#bannerEnabled').value = String(Boolean(b.enabled));
+      $('#bannerTone').value = ['gold','green','amber'].includes(b.tone) ? b.tone : 'gold';
+      $('#bannerEn').value = b.messageEn || '';
+      $('#bannerHi').value = b.messageHi || '';
+      $('#bannerLinkLabelEn').value = b.linkLabelEn || '';
+      $('#bannerLinkLabelHi').value = b.linkLabelHi || '';
+      $('#bannerLinkUrl').value = b.linkUrl || '';
+      updateBannerPreview();
+    }
+  } catch (err) { handleFirestoreError(err, 'Banner load failed'); }
+}
+
+$('#saveBannerBtn').addEventListener('click', async () => {
+  try {
+    await setDoc(doc(db, 'siteConfig', 'banner'), {
+      enabled: $('#bannerEnabled').value === 'true',
+      tone: $('#bannerTone').value,
+      messageEn: $('#bannerEn').value.trim(),
+      messageHi: $('#bannerHi').value.trim(),
+      linkLabelEn: $('#bannerLinkLabelEn').value.trim(),
+      linkLabelHi: $('#bannerLinkLabelHi').value.trim(),
+      linkUrl: $('#bannerLinkUrl').value.trim(),
+      updatedAt: serverTimestamp(),
+      updatedBy: currentUser.email
+    });
+    bumpMeter('writes', 1);
+    showToast('Notice banner saved! Visitors see it within 15 min (or on refresh).');
+  } catch (err) { handleFirestoreError(err, 'Save failed'); }
+});
+
+// ------------------------------------------------------------------
+// 4. REVIEWS MODERATION
+// ------------------------------------------------------------------
+async function loadReviews() {
+  try {
+    const [pSnap, aSnap] = await Promise.all([
+      getDocs(collection(db, 'pendingReviews')),
+      getDocs(collection(db, 'approvedReviews'))
+    ]);
+    bumpMeter('reads', Math.max(1, pSnap.size) + Math.max(1, aSnap.size));
+    const pList = $('#pendingReviewsList');
+    const aList = $('#approvedReviewsList');
+    pList.innerHTML = ''; aList.innerHTML = '';
+
+    const badge = $('#pendingRevBadge');
+    badge.textContent = String(pSnap.size);
+    badge.style.display = pSnap.size > 0 ? 'inline-block' : 'none';
+
+    if (pSnap.empty) {
+      pList.innerHTML = '<div class="empty-state" style="padding:20px">No pending reviews right now.</div>';
+    } else {
+      pSnap.forEach(d => {
+        const r = d.data();
+        pList.appendChild(buildReviewCard(r, [
+          {
+            label: '✓ Approve & Publish', cls: 'btn-green',
+            onClick: async () => {
+              await addDoc(collection(db, 'approvedReviews'), {
+                name: r.name, area: r.area || '', service: r.service || 'Advisory Client',
+                rating: Number(r.rating) || 5, comment: r.comment, approvedAt: serverTimestamp()
+              });
+              await deleteDoc(doc(db, 'pendingReviews', d.id));
+              bumpMeter('writes', 1); bumpMeter('deletes', 1);
+              showToast('Review approved & published!');
+              loadReviews();
+            }
+          },
+          {
+            label: 'Reject / Delete', cls: 'btn-red',
+            onClick: async () => {
+              if (!confirm('Delete this pending review?')) return;
+              await deleteDoc(doc(db, 'pendingReviews', d.id));
+              bumpMeter('deletes', 1);
+              showToast('Pending review deleted');
+              loadReviews();
+            }
+          }
+        ]));
+      });
+    }
+
+    if (aSnap.empty) {
+      aList.innerHTML = '<div class="empty-state" style="padding:20px">No custom reviews published yet (website shows your 3 default reviews).</div>';
+    } else {
+      aSnap.forEach(d => {
+        const r = d.data();
+        aList.appendChild(buildReviewCard(r, [
+          {
+            label: 'Unpublish / Remove', cls: 'btn-red',
+            onClick: async () => {
+              if (!confirm('Remove this review from your live website?')) return;
+              await deleteDoc(doc(db, 'approvedReviews', d.id));
+              bumpMeter('deletes', 1);
+              showToast('Review removed from website');
+              loadReviews();
+            }
+          }
+        ]));
+      });
+    }
+  } catch (err) { handleFirestoreError(err, 'Reviews load failed'); }
+}
+
+function buildReviewCard(r, actions) {
+  const box = document.createElement('div');
+  box.className = 'rev-item';
+  const stars = document.createElement('div'); stars.className = 'stars';
+  const c = Math.max(1, Math.min(5, Number(r.rating) || 5));
+  stars.textContent = '★'.repeat(c) + '☆'.repeat(5 - c);
+  const p = document.createElement('p'); p.style.cssText = 'margin:6px 0 8px;font-size:.89rem;color:#e6effc';
+  p.textContent = `“${r.comment || ''}”`;
+  const who = document.createElement('div'); who.style.cssText = 'font-size:.8rem;color:var(--muted);margin-bottom:10px';
+  who.textContent = `${r.name || 'Anonymous'}${r.area ? ' · ' + r.area : ''} — ${r.service || ''}`;
+  const btnRow = document.createElement('div'); btnRow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+  actions.forEach(act => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = `btn btn-sm ${act.cls}`; b.textContent = act.label;
+    b.addEventListener('click', act.onClick);
+    btnRow.appendChild(b);
+  });
+  box.append(stars, p, who, btnRow);
+  return box;
+}
+
+// ------------------------------------------------------------------
+// 5. FULL JSON BACKUP & OLD RECORD CLEANUP (Spark Plan Essentials)
+// ------------------------------------------------------------------
+$('#fullBackupBtn').addEventListener('click', async () => {
+  const btn = $('#fullBackupBtn');
+  btn.disabled = true;
+  try {
+    const [aSnap, bSnap, pSnap, rSnap, sSnap] = await Promise.all([
+      getDocs(collection(db, 'appointments')),
+      getDoc(doc(db, 'siteConfig', 'banner')),
+      getDocs(collection(db, 'pendingReviews')),
+      getDocs(collection(db, 'approvedReviews')),
+      getDocs(collection(db, 'slotCounts'))
+    ]);
+    bumpMeter('reads', Math.max(1, aSnap.size) + 1 + Math.max(1, pSnap.size) + Math.max(1, rSnap.size) + Math.max(1, sSnap.size));
+
+    const dump = {
+      exportedAt: new Date().toISOString(),
+      project: FIREBASE_CONFIG.projectId,
+      appointments: aSnap.docs.map(d => ({ id: d.id, ...d.data() })),
+      banner: bSnap.exists() ? bSnap.data() : null,
+      pendingReviews: pSnap.docs.map(d => ({ id: d.id, ...d.data() })),
+      approvedReviews: rSnap.docs.map(d => ({ id: d.id, ...d.data() })),
+      slotCounts: sSnap.docs.map(d => ({ dateId: d.id, ...d.data() }))
+    };
+
+    const blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const stamp = getLocalISODate(0);
+    a.href = url; a.download = `LIC-Firebase-Full-Backup-${stamp}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    try { localStorage.setItem('ria_last_backup_iso', stamp); } catch {}
+    $('#lastBackupNote').textContent = `Last downloaded backup: ${stamp}`;
+    showToast(`Full backup saved (${dump.appointments.length} appointments)`);
+  } catch (err) {
+    handleFirestoreError(err, 'Backup failed');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('#cleanupBtn').addEventListener('click', async () => {
+  const days = Number($('#cleanupAge').value) || 180;
+  const cutoff = getLocalISODate(-days);
+  if (!confirm(`Search for Completed or Cancelled appointments strictly before ${cutoff}?\nTip: Download a Full JSON Backup first.`)) return;
+
+  try {
+    const snap = await getDocs(query(collection(db, 'appointments'), where('appointmentDate', '<', cutoff), limit(200)));
+    bumpMeter('reads', Math.max(1, snap.size));
+    const candidates = snap.docs.filter(d => ['Completed', 'Cancelled'].includes(d.data().status));
+    if (!candidates.length) {
+      showToast(`No Completed/Cancelled bookings found before ${cutoff}`);
+      return;
+    }
+    if (!confirm(`Found ${candidates.length} Completed/Cancelled appointments before ${cutoff}.\nDelete them permanently from Firestore?`)) return;
+
+    let deleted = 0;
+    for (const d of candidates) {
+      await deleteDoc(doc(db, 'appointments', d.id));
+      deleted++;
+    }
+    bumpMeter('deletes', deleted);
+    showToast(`Cleaned up ${deleted} old records`);
+    await loadAppointments(loadedFullHistory);
+  } catch (err) {
+    handleFirestoreError(err, 'Cleanup failed');
+  }
+});
+</script>
+</body>
+</html>
